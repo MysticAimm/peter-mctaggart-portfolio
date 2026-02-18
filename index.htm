@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peter McTaggart | Roblox Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0f0f1b;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* PARTICLE BACKGROUND */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    width:100%;
+    padding:20px 10%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+}
+
+nav h1{
+    font-family:'Orbitron';
+    color:#00f7ff;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#00f7ff;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h2{
+    font-size:55px;
+    font-family:'Orbitron';
+    text-shadow:0 0 20px #00f7ff;
+}
+
+.hero p{
+    margin-top:15px;
+    opacity:.8;
+}
+
+.btn{
+    margin-top:25px;
+    padding:12px 30px;
+    border-radius:30px;
+    background:#00f7ff;
+    color:black;
+    font-weight:bold;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* SECTIONS */
+section{
+    padding:120px 10%;
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.section-title{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:50px;
+    font-family:'Orbitron';
+    color:#00f7ff;
+}
+
+/* CARDS */
+.card-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:15px;
+    backdrop-filter:blur(15px);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px #00f7ff;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:rgba(0,0,0,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<nav>
+    <h1>Peter McTaggart</h1>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="hero">
+    <h2>Roblox Developer</h2>
+    <p>Building immersive and high-quality Roblox experiences</p>
+    <a href="#contact" class="btn">Contact Me</a>
+</div>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p style="text-align:center; max-width:700px; margin:auto;">
+        Hi, I'm Peter McTaggart. I specialize in advanced Lua scripting, game systems,
+        and modern UI design for Roblox experiences.
+    </p>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="card-container">
+        <div class="card">Advanced Lua Scripting</div>
+        <div class="card">Combat Systems</div>
+        <div class="card">Simulator Mechanics</div>
+        <div class="card">DataStores</div>
+        <div class="card">Inventory Systems</div>
+        <div class="card">UI / UX Design</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Arena Clash</h3>
+            <p>Combat, ranking, matchmaking.</p>
+        </div>
+        <div class="card">
+            <h3>Ultimate Pet Simulator</h3>
+            <p>Pet rarity, trading, egg animations.</p>
+        </div>
+        <div class="card">
+            <h3>Survival Island X</h3>
+            <p>Crafting, quests, survival mechanics.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <p style="text-align:center;">
+        📧 peterhicksmctaggart@gmail.com
+    </p>
+</section>
+
+<footer>
+    © 2026 Peter McTaggart
+</footer>
+
+<script>
+// SCROLL ANIMATION
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+            sec.classList.add("show");
+        }
+    });
+});
+
+// PARTICLES
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<80;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        radius:Math.random()*2,
+        dx:(Math.random()-0.5)*1,
+        dy:(Math.random()-0.5)*1
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#00f7ff";
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+        ctx.fill();
+        p.x+=p.dx;
+        p.y+=p.dy;
+
+        if(p.x<0||p.x>canvas.width) p.dx*=-1;
+        if(p.y<0||p.y>canvas.height) p.dy*=-1;
+    });
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
